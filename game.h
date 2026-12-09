@@ -30,6 +30,11 @@
 //   x     : an int   (the column it's in now)
 //   y     : an int   (the row it's in now)
 //   alive : an int   (1 if enemy is alive, 0 once it's been hit)
+struct enemy {
+    int column;
+    int row;
+    int alive;
+}
 
 
 // Your game's look and rules (provided). You fill in MY_GAME in style.c.
