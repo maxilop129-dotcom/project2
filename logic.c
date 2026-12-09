@@ -47,7 +47,21 @@ int fire_bullet(struct Bullet *bullets[], int x, int y) {
     //        - return 0.
     //   3. If the loop ends without finding an empty slot, return -1.
     (void)bullets; (void)x; (void)y;   // delete this line when you start
-    return -1;
+        for (int i = 0; i < MAX_BULLETS; i++) {
+            if (bullets[i] == NULL) {                    // empty slot
+                struct Bullet *b = malloc(sizeof(struct Bullet));
+                if (b == NULL) {
+                    return -1;
+            }
+
+                b->x = x;
+                b->y = y;
+                bullets[i] = b;                          // store it in the slot
+                return 0;
+        }
+    }
+
+    return -1;                                       // every slot was full
 }
 
 void move_bullets(struct Bullet *bullets[]) {
