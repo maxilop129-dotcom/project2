@@ -21,7 +21,14 @@ struct Enemy *make_enemies(int n) {
     //        - set its alive to 1.
     //   4. Return the array.
     (void)n;   // delete this line when you start
-    return NULL;
+    struct Enemy *enemies = malloc(n * sizeof(struct Enemy));
+
+    if (enemies == NULL) {
+        return NULL;
+    }
+
+
+    return enemies;
 }
 
 // ---- PART 3: firing and moving ----
