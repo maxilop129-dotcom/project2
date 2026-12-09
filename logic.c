@@ -52,14 +52,14 @@ int fire_bullet(struct Bullet *bullets[], int x, int y) {
                 struct Bullet *b = malloc(sizeof(struct Bullet));
                 if (b == NULL) {
                     return -1;
-            }
+                }
 
                 b->x = x;
                 b->y = y;
                 bullets[i] = b;                          // store it in the slot
                 return 0;
+            }
         }
-    }
 
     return -1;                                       // every slot was full
 }
