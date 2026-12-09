@@ -65,14 +65,13 @@ int fire_bullet(struct Bullet *bullets[], int x, int y) {
 }
 
 void move_bullets(struct Bullet *bullets[]) {
-    // TODO:
-    //   For each slot that is not NULL:
-    //     1. Subtract 1 from the bullet's y (row 0 is the top, so this moves
-    //        it up). Leave x alone.
-    //     2. If its y is now less than 0, it's off the screen: free it and
-    //        set the slot to NULL.
-    //   bullets[i] is a pointer, so use ->  (for example, bullets[i]->y).
-    (void)bullets;   // delete this line when you start
+    for (int i = 0; i < MAX_BULLETS; i++) {
+        if (bullets[i] != NULL) {         
+            bullets[i]->y = bullets[i]->y - 1;           
+
+            if (bullets[i]->y < 0) {    
+                free(bullets[i]);
+                bullets[i] = NULL;        
 }
 
 // ---- PART 4: hits ----
@@ -91,6 +90,7 @@ int check_hits(struct Bullet *bullets[], struct Enemy *enemies, int n) {
     //   enemies[j] is a struct, so use a dot (enemies[j].x).
     //   bullets[i] is a pointer, so use -> (bullets[i]->x).
     (void)bullets; (void)enemies; (void)n;   // delete this line when you start
+    for 
     return 0;
 }
 
