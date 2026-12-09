@@ -27,6 +27,10 @@ struct Enemy *make_enemies(int n) {
         return NULL;
     }
 
+    for (int i = 0; i < n; i++) {
+        place_enemy(&enemies[i], i);
+        enemies[i].alive = 1;
+    }
 
     return enemies;
 }
