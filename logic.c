@@ -90,18 +90,33 @@ int check_hits(struct Bullet *bullets[], struct Enemy *enemies, int n) {
     //   enemies[j] is a struct, so use a dot (enemies[j].x).
     //   bullets[i] is a pointer, so use -> (bullets[i]->x).
     (void)bullets; (void)enemies; (void)n;   // delete this line when you start
-    for 
-    return 0;
-}
+    int count = 0;
 
-// ---- PART 5: cleaning up ----
+    for (int b = 0; b < MAX_BULLETS; b++) {
+        for (int e = 0; e < n; e++) {
+            if (bullets[b] == NULL) {
+                break;
+            }
+            if (enemies[e].alive && enemies[e].x == bullets[b]->x && enemies[e].y == bullets[b]->y) {
+                enemies[e].alive = 0;
+                free(bullets[b]);
+                bullets[b] = NULL;
+                count++;
+            }
+        }
+    }
+    return count;}
 
 void free_all(struct Bullet *bullets[], struct Enemy *enemies) {
     // TODO:
     //   1. For every slot: free it, then set it to NULL.
     //      (free(NULL) does nothing, so empty slots are fine.)
     //   2. Free the enemies array (once).
-    (void)bullets; (void)enemies;   // delete this line when you start
+    for (int s = 0; s < MAX_BULLETS; s++) {
+        free(bullets[s]);
+        bullets[s] = NULL;
+    }
+    free(enemies);
 }
 
 // =====================================================================
